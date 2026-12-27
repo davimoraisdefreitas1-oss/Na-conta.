@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10B981">
+<meta name="description" content="Na Conta - Controle suas compras e seu orçamento de mercado.">
+<title>Na Conta | Lista de Compras</title>
+
+<style>
+:root {
+  --primary: #10B981;
+  --primary-dark: #059669;
+  --secondary: #0F766E;
+  --danger: #EF4444;
+  --background: #F3F4F6;
+  --white: #FFFFFF;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --shadow: 0 4px 16px rgba(0,0,0,.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  padding-bottom: 190px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  padding: 22px 20px 26px;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 5px 15px rgba(16,185,129,.2);
+}
+
+.header-content {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 29px;
+}
+
+.logo h1 {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+}
+
+.header-subtitle {
+  margin-top: 5px;
+  font-size: 13px;
+  opacity: .9;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255,255,255,.2);
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--white);
+  padding: 19px;
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.budget-value {
+  color: var(--secondary);
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.input-label {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  background: #F9FAFB;
+  padding: 13px;
+  border-radius: 11px;
+  outline: none;
+  font-size: 16px;
+  color: var(--text);
+  min-width: 0;
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: white;
+}
+
+.budget-input-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.budget-input-row input {
+  flex: 1;
+}
+
+.small-button {
+  background: var(--secondary);
+  color: white;
+  padding: 13px 15px;
+  border-radius: 11px;
+  font-weight: 750;
+}
+
+.progress-track {
+  height: 13px;
+  background: #E5E7EB;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  border-radius: 20px;
+  transition: width .3s ease, background .3s ease;
+}
+
+.progress-bar.over {
+  background: var(--danger);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress-info strong {
+  color: var(--secondary);
+}
+
+.progress-info strong.over {
+  color: var(--danger);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-control button {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #D1FAE5;
+  color: #047857;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.quantity-control input {
+  text-align: center;
+  flex: 1;
+  padding: 11px 4px;
+}
+
+.add-button {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--primary);
+  color: white;
+  padding: 16px;
+  border-radius: 13px;
+  font-weight: 850;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(16,185,129,.2);
+  transition: .2s;
+}
+
+.add-button:active {
+  transform: scale(.98);
+  background: var(--primary-dark);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.list-header .section-title {
+  margin-bottom: 0;
+}
+
+.counter {
+  background: #D1FAE5;
+  color: #047857;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #F9FAFB;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: .2s;
+}
+
+.product-item.picked {
+  opacity: .57;
+  background: #F0FDF4;
+}
+
+.check-button {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  border: 2px solid #A1A1AA;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.picked .check-button {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.product-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.product-name {
+  font-weight: 800;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.picked .product-name {
+  text-decoration: line-through;
+}
+
+.product-details {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-subtotal {
+  font-size: 15px;
+  font-weight: 850;
+  margin-top: 5px;
+  color: var(--secondary);
+}
+
+.picked .product-subtotal {
+  text-decoration: line-through;
+}
+
+.delete-button {
+  background: #FEE2E2;
+  color: var(--danger);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 43px;
+  margin-bottom: 10px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.clear-button {
+  width: 100%;
+  background: white;
+  border: 1px solid #FECACA;
+  color: var(--danger);
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: 750;
+  margin-top: 15px;
+}
+
+.footer-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: white;
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -5px 25px rgba(0,0,0,.09);
+}
+
+.footer-inner {
+  max-width: 600px;
+  margin: auto;
+}
+
+.footer-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.footer-total {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--secondary);
+  margin-top: 3px;
+}
+
+.footer-total.over {
+  color: var(--danger);
+}
+
+.remaining-box {
+  text-align: right;
+}
+
+.remaining-value {
+  font-size: 18px;
+  font-weight: 850;
+  color: var(--primary-dark);
+  margin-top: 3px;
+}
+
+.remaining-value.over {
+  color: var(--danger);
+}
+
+.footer-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+button:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 15px;
+  }
+
+  .budget-value {
+    font-size: 20px;
+  }
+
+  .footer-total {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">
+      <span class="logo-icon">🛒</span>
+      <div>
+        <h1>Na Conta</h1>
+        <div class="header-subtitle">Sua compra sob controle.</div>
+      </div>
+    </div>
+    <div class="status">● ECONOMIZE</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ORÇAMENTO -->
+  <section class="card">
+    <div class="budget-top">
+      <div class="section-title">🎯 Meu orçamento</div>
+      <div class="budget-value" id="budgetDisplay">R$ 0,00</div>
+    </div>
+
+    <label class="input-label" for="budgetInput">
+      Quanto você pode gastar?
+    </label>
+
+    <div class="budget-input-row">
+      <input
+        id="budgetInput"
+        type="number"
+        min="0"
+        step="0.01"
+        inputmode="decimal"
+        placeholder="Ex: 300,00"
+      >
+      <button class="small-button" id="saveBudget">
+        Salvar
+      </button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="progress-info">
+      <span id="progressText">0% utilizado</span>
+      <strong id="budgetStatus">Dentro do orçamento</strong>
+    </div>
+  </section>
+
+  <!-- ADICIONAR PRODUTO -->
+  <section class="card">
+    <div class="section-title">➕ Adicionar produto</div>
+
+    <form id="productForm">
+      <div class="form-grid">
+
+        <div class="full-width">
+          <label class="input-label" for="productName">
+            Nome do produto
+          </label>
+          <input
+            id="productName"
+            type="text"
+            maxlength="80"
+            placeholder="Ex: Arroz, leite, café..."
+            required
+          >
+        </div>
+
+        <div>
+          <label class="input-label">Quantidade</label>
+          <div class="quantity-control">
+            <button type="button" id="decreaseQty"
+              aria-label="Diminuir quantidade">−</button>
+            <input
+              id="quantity"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              inputmode="numeric"
+              required
+            >
+            <button type="button" id="increaseQty"
+              aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="input-label" for="unitPrice">
+            Preço unitário (R$)
+          </label>
+          <input
+            id="unitPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="0,00"
+            required
+          >
+        </div>
+
+      </div>
+
+      <button type="submit" class="add-button">
+        + Adicionar à Cesta
+      </button>
+    </form>
+  </section>
+
+  <!-- LISTA DE PRODUTOS -->
+  <section class="card">
+    <div class="list-header">
+      <div class="section-title">🧺 Minha cesta</div>
+      <span class="counter" id="itemCounter">0 itens</span>
+    </div>
+
+    <div class="product-list" id="productList">
+    </div>
+
+    <button class="clear-button" id="clearList">
+      🗑 Limpar Lista e Começar Nova Compra
+    </button>
+  </section>
+
+</main>
+
+<!-- PAINEL FIXO -->
+<footer class="footer-panel">
+  <div class="footer-inner">
+    <div class="footer-total-row">
+
+      <div>
+        <div class="footer-label">TOTAL DA COMPRA</div>
+        <div class="footer-total" id="totalDisplay">
+          R$ 0,00
+        </div>
+      </div>
+
+      <div class="remaining-box">
+        <div class="footer-label">AINDA RESTA</div>
+        <div class="remaining-value" id="remainingDisplay">
+          R$ 0,00
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      Seus dados são salvos automaticamente neste dispositivo.
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "naConta_dados_v1";
+
+  const $ = (id) => document.getElementById(id);
+
+  const money = (value) =>
+    new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    }).format(value);
+
+  let state = {
+    budget: 0,
+    products: []
+  };
+
+  // CARREGAR DADOS SALVOS
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (saved) {
+        const data = JSON.parse(saved);
+
+        if (
+          data &&
+          Number.isFinite(data.budget) &&
+          Array.isArray(data.products)
+        ) {
+          state.budget = Math.max(0, data.budget);
+          state.products = data.products
+            .filter(p =>
+              p &&
+              typeof p.id === "string" &&
+              typeof p.name === "string" &&
+              Number.isInteger(p.quantity) &&
+              p.quantity > 0 &&
+              Number.isFinite(p.price) &&
+              p.price >= 0
+            )
+            .map(p => ({
+              id: p.id,
+              name: p.name,
+              quantity: p.quantity,
+              price: p.price,
+              picked: Boolean(p.picked)
+            }));
+        }
+      }
+    } catch (error) {
+      console.error("Não foi possível carregar os dados:", error);
+    }
+  }
+
+  // SALVAMENTO AUTOMÁTICO
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      console.error("Não foi possível salvar os dados:", error);
+      alert("Não foi possível salvar os dados. Verifique o espaço disponível no navegador.");
+    }
+  }
+
+  // TOTAL DA COMPRA
+  function getTotal() {
+    return state.products.reduce((sum, product) => {
+      return sum + product.quantity * product.price;
+    }, 0);
+  }
+
+  // ATUALIZAR ORÇAMENTO E PAINEL
+  function updateSummary() {
+    const total = getTotal();
+    const remaining = state.budget - total;
+    const over = state.budget > 0 && total > state.budget;
+    const percent = state.budget > 0
+      ? (total / state.budget) * 100
+      : 0;
+
+    $("budgetDisplay").textContent = money(state.budget);
+    $("totalDisplay").textContent = money(total);
+
+    $("remainingDisplay").textContent =
+      remaining < 0
+        ? "− " + money(Math.abs(remaining))
+        : money(remaining);
+
+    $("totalDisplay").classList.toggle("over", over);
+    $("remainingDisplay").classList.toggle("over", over);
+
+    const bar = $("progressBar");
+    bar.style.width = Math.min(percent, 100) + "%";
+    bar.classList.toggle("over", over);
+
+    $("progressText").textContent =
+      state.budget > 0
+        ? Math.round(percent) + "% utilizado"
+        : "Defina um orçamento";
+
+    const status = $("budgetStatus");
+    status.textContent = over
+      ? "Orçamento ultrapassado!"
+      : state.budget === 0
+        ? "Aguardando orçamento"
+        : "Dentro do orçamento";
+
+    status.classList.toggle("over", over);
+
+    $("itemCounter").textContent =
+      state.products.length +
+      (state.products.length === 1 ? " item" : " itens");
+  }
+
+  // RENDERIZAR LISTA
+  function renderProducts() {
+    const list = $("productList");
+    list.replaceChildren();
+
+    if (state.products.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+
+      const icon = document.createElement("div");
+      icon.className = "empty-icon";
+      icon.textContent = "🛒";
+
+      const title = document.createElement("strong");
+      title.textContent = "Sua cesta está vazia!";
+
+      const message = document.createElement("p");
+      message.textContent = "Adicione seu primeiro produto para começar.";
+
+      empty.append(icon, title, message);
+      list.appendChild(empty);
+      updateSummary();
+      return;
+    }
+
+    state.products.forEach(product => {
+      const item = document.createElement("div");
+      item.className = "product-item";
+
+      if (product.picked) {
+        item.classList.add("picked");
+      }
+
+      // BOTÃO DE MARCAR COMO PEGO
+      const check = document.createElement("button");
+      check.className = "check-button";
+      check.type = "button";
+      check.textContent = product.picked ? "✓" : "";
+      check.setAttribute(
+        "aria-label",
+        product.picked
+          ? "Desmarcar produto"
+          : "Marcar produto como pego"
+      );
+
+      check.addEventListener("click", () => {
+        togglePicked(product.id);
+      });
+
+      // INFORMAÇÕES
+      const info = document.createElement("div");
+      info.className = "product-info";
+      info.setAttribute("role", "button");
+      info.tabIndex = 0;
+      info.setAttribute(
+        "aria-label",
+        "Marcar " + product.name + " como pego ou não pego"
+      );
+
+      const name = document.createElement("div");
+      name.className = "product-name";
+      name.textContent = product.name;
+
+      const details = document.createElement("div");
+      details.className = "product-details";
+      details.textContent =
+        product.quantity + " × " + money(product.price) + " cada";
+
+      const subtotal = document.createElement("div");
+      subtotal.className = "product-subtotal";
+      subtotal.textContent = money(
+        product.quantity * product.price
+      );
+
+      info.append(name, details, subtotal);
+
+      info.addEventListener("click", () => {
+        togglePicked(product.id);
+      });
+
+      info.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          togglePicked(product.id);
+        }
+      });
+
+      // EXCLUIR PRODUTO
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-button";
+      deleteButton.type = "button";
+      deleteButton.textContent = "🗑";
+      deleteButton.setAttribute(
+        "aria-label",
+        "Excluir " + product.name
+      );
+
+      deleteButton.addEventListener("click", () => {
+        deleteProduct(product.id);
+      });
+
+      item.append(check, info, deleteButton);
+      list.appendChild(item);
+    });
+
+    updateSummary();
+  }
+
+  // ADICIONAR PRODUTO
+  function addProduct(event) {
+    event.preventDefault();
+
+    const name = $("productName").value.trim();
+    const quantity = Number($("quantity").value);
+    const price = Number($("unitPrice").value);
+
+    if (!name) {
+      alert("Digite o nome do produto.");
+      return;
+    }
+
+    if (
+      !Number.isSafeInteger(quantity) ||
+      quantity < 1
+    ) {
+      alert("Informe uma quantidade inteira maior que zero.");
+      return;
+    }
+
+    if (!Number.isFinite(price) || price < 0) {
+      alert("Informe um preço válido.");
+      return;
+    }
+
+    state.products.push({
+      id: createId(),
+      name,
+      quantity,
+      price,
+      picked: false
+    });
+
+    saveData();
+    renderProducts();
+
+    $("productForm").reset();
+    $("quantity").value = 1;
+    $("productName").focus();
+  }
+
+  function createId() {
+    if (window.crypto && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+      Math.random().toString(36).slice(2);
+  }
+
+  // MARCAR COMO PEGO
+  function togglePicked(id) {
+    const product = state.products.find(p => p.id === id);
+
+    if (!product) return;
+
+    product.picked = !product.picked;
+
+    saveData();
+    renderProducts();
+  }
+
+  // EXCLUIR ITEM
+  function deleteProduct(id) {
+    const product = state.products.find(p => p.id === id);
+
+    if (!product) return;
+
+    if (confirm('Deseja excluir "' + product.name + '" da cesta?')) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveData();
+      renderProducts();
+    }
+  }
+
+  // SALVAR ORÇAMENTO
+  function saveBudget() {
+    const value = Number($("budgetInput").value);
+
+    if (!Number.isFinite(value) || value < 0) {
+      alert("Digite um orçamento válido.");
+      return;
+    }
+
+    state.budget = value;
+    saveData();
+    renderProducts();
+    $("budgetInput").value = "";
+  }
+
+  // LIMPAR LISTA
+  function clearList() {
+    if (state.products.length === 0 && state.budget === 0) {
+      alert("Sua lista já está vazia.");
+      return;
+    }
+
+    if (
+      confirm(
+        "Deseja começar uma nova compra? Todos os produtos e o orçamento atual serão apagados."
+      )
+    ) {
+      state.products = [];
+      state.budget = 0;
+
+      saveData();
+
+      $("budgetInput").value = "";
+      $("quantity").value = 1;
+
+      renderProducts();
+    }
+  }
+
+  // CONTROLE DE QUANTIDADE
+  function changeQuantity(amount) {
+    const input = $("quantity");
+    const current = Number(input.value);
+
+    const safeCurrent =
+      Number.isSafeInteger(current) && current > 0
+        ? current
+        : 1;
+
+    input.value = Math.max(1, safeCurrent + amount);
+  }
+
+  // EVENTOS
+  $("productForm").addEventListener("submit", addProduct);
+  $("saveBudget").addEventListener("click", saveBudget);
+  $("clearList").addEventListener("click", clearList);
+
+  $("increaseQty").addEventListener("click", () => {
+    changeQuantity(1);
+  });
+
+  $("decreaseQty").addEventListener("click", () => {
+    changeQuantity(-1);
+  });
+
+  $("quantity").addEventListener("change", () => {
+    const value = Number($("quantity").value);
+
+    $("quantity").value =
+      Number.isSafeInteger(value) && value > 0
+        ? value
+        : 1;
+  });
+
+  // INICIALIZAÇÃO
+  loadData();
+
+  $("quantity").value = 1;
+  renderProducts();
+
+})();
+</script>
+
+</body>
+</html>
+ 
